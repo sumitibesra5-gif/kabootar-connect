@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Kabootar Konect</string>
+    <string name="tagline">Virtual LAN Gaming &amp; Minecraft Hub</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_rooms">Rooms</string>
+    <string name="nav_friends">Friends</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_profile">Profile</string>
+    <string name="vpn_status_connected">Virtual LAN Active</string>
+    <string name="vpn_status_disconnected">Virtual LAN Offline</string>
+    <string name="error_network_unreachable">Unable to reach Kabootar backend server. Verify your Server URL in settings.</string>
+</resources>

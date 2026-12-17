@@ -1,0 +1,1103 @@
+# PROJECT: KABOOTAR KONNECT
+### Cross-Platform Virtual LAN Gaming, Networking & Community Platform
+
+Build a complete, production-quality, cross-platform application named **Kabootar Konect**.
+
+Kabootar Konect is a virtual LAN gaming and community platform that allows people to play multiplayer LAN games with friends even when they are connected to completely different internet networks.
+
+The primary purpose is to allow Minecraft players to discover and join each other's LAN worlds without being physically connected to the same Wi-Fi network.
+
+The application should combine the functionality of:
+
+- Radmin VPN.
+- ZeroTier.
+- Minecraft LAN multiplayer.
+- Discord.
+- A customizable AI assistant.
+
+This must be a fully functional application, not just a UI prototype or visual demonstration.
+
+---
+
+# 1. PLATFORM SUPPORT
+
+Build the following components:
+
+1. Android application.
+2. Windows desktop application.
+3. Windows background VPN/networking service.
+4. Backend server.
+5. Administrator dashboard.
+
+### Android
+
+Android users should be able to:
+
+- Register and log in.
+- Create gaming rooms.
+- Join existing rooms.
+- Connect to virtual LAN networks.
+- Host supported Minecraft worlds.
+- Join friends' Minecraft worlds.
+- Chat with friends.
+- Use the @mili AI assistant.
+
+### Windows
+
+Windows users should be able to:
+
+- Register and log in.
+- Create and join rooms.
+- Connect to virtual LAN networks.
+- Host Minecraft worlds.
+- Join Android-hosted worlds where supported.
+- Chat with room members.
+- Monitor network connections.
+
+All platforms must communicate through the same backend infrastructure.
+
+---
+
+# 2. CORE FEATURE: KABOOTAR VIRTUAL LAN
+
+This is the most important feature of the entire project.
+
+Create a virtual LAN system that allows users connected to completely different internet networks to communicate as though they were connected to the same local network.
+
+### Example scenario
+
+- User A is connected to Wi-Fi in India.
+- User B is connected to mobile data.
+- User C is connected to another Wi-Fi network.
+- All three join the same Kabootar Konect room.
+- They can discover and connect to supported Minecraft multiplayer worlds.
+
+### Networking requirements
+
+Implement:
+
+- WireGuard-based VPN technology.
+- Automatic peer discovery.
+- Peer-to-peer connectivity where possible.
+- NAT traversal.
+- Relay server fallback.
+- Automatic reconnection.
+- Connection status monitoring.
+- Network latency monitoring.
+- Connection quality indicators.
+- Encrypted peer communication.
+- Virtual IP assignment.
+- Room-based network isolation.
+- Network traffic management.
+- Peer connection management.
+
+### Android VPN
+
+Use Android's native VpnService API.
+
+Users should not need to manually configure complicated VPN settings.
+
+The application should automatically configure the virtual network after a user joins a room.
+
+### Windows VPN
+
+Implement a dedicated Windows networking component using an appropriate WireGuard integration.
+
+The networking service should run in the background when required.
+
+### Important requirements
+
+- Do not simulate VPN connectivity.
+- Implement actual networking.
+- Support secure peer communication.
+- Prevent unauthorized access between separate rooms.
+- Provide relay infrastructure for networks where direct connections fail.
+- Display meaningful connection errors.
+
+---
+
+# 3. MINECRAFT INTEGRATION
+
+Minecraft is the primary supported game.
+
+Support:
+
+- Minecraft Java Edition.
+- Minecraft Bedrock Edition.
+- LAN world discovery where technically supported.
+- Host discovery.
+- Direct server connection.
+- Server address display.
+- Connection information.
+- Room-specific game information.
+
+### User workflow
+
+1. User creates a Kabootar Konect room.
+2. User invites friends.
+3. Everyone joins the virtual LAN.
+4. The host opens Minecraft.
+5. The host starts a LAN world.
+6. Other members discover or connect to the world.
+7. Everyone plays together.
+
+### Minecraft Java Edition
+
+Implement:
+
+- Appropriate LAN discovery.
+- Multicast discovery where supported.
+- Direct connections.
+- Server address display.
+- Connection troubleshooting.
+
+### Minecraft Bedrock Edition
+
+Implement:
+
+- UDP networking support.
+- Appropriate LAN discovery.
+- Server connection functionality.
+- Host discovery where supported.
+
+Do not falsely claim that Java and Bedrock players can join each other's worlds without an appropriate compatibility solution.
+
+### Additional functionality
+
+Create a Minecraft connection information panel displaying:
+
+- Host username.
+- World name.
+- Host virtual IP.
+- Game edition.
+- Connection status.
+- Latency.
+- Number of connected players.
+
+---
+
+# 4. USER ACCOUNT SYSTEM
+
+Create a complete authentication system.
+
+### Features
+
+- Registration.
+- Login.
+- Logout.
+- Username.
+- Email.
+- Password.
+- Forgot password.
+- Profile picture.
+- Unique user ID.
+- Online/offline status.
+- Account settings.
+- User profiles.
+- Account deletion.
+
+Use secure password hashing and authentication tokens.
+
+Users should remain logged in after restarting the application unless they log out.
+
+### Profile system
+
+Each profile should display:
+
+- Profile picture.
+- Username.
+- Unique ID.
+- Account creation date.
+- Online status.
+- Friends.
+- Gaming rooms.
+- Current activity where permitted.
+
+---
+
+# 5. ROOM AND SERVER SYSTEM
+
+Users should be able to create their own gaming rooms.
+
+Each room must have:
+
+- Unique room ID.
+- Room name.
+- Description.
+- Owner.
+- Member list.
+- Maximum player limit.
+- Optional password protection.
+- Public/private visibility.
+- Online member indicators.
+- Room chat.
+- Virtual LAN networking.
+- Join and leave functionality.
+
+### Room management
+
+Room owners should be able to:
+
+- Invite friends.
+- Remove members.
+- Kick users.
+- Change room settings.
+- Transfer ownership.
+- Delete rooms.
+
+### Public room discovery
+
+Create a public room discovery page.
+
+Include:
+
+- Search.
+- Game filters.
+- Room categories.
+- Player counts.
+- Online status.
+- Room descriptions.
+- Join buttons.
+
+Users should be able to browse public rooms and join them according to their permissions.
+
+---
+
+# 6. FRIEND SYSTEM
+
+Implement a complete friend system.
+
+Features:
+
+- Send friend requests.
+- Accept friend requests.
+- Reject requests.
+- Remove friends.
+- Block users.
+- Search users.
+- View online friends.
+- View offline friends.
+- Invite friends to rooms.
+- Join friends' public rooms.
+
+Display online indicators in the friends list.
+
+---
+
+# 7. CHAT SYSTEM
+
+Implement a complete real-time messaging system.
+
+### Chat features
+
+- Global community chat.
+- Individual room chats.
+- Private messages.
+- User mentions.
+- Message timestamps.
+- Online indicators.
+- Message deletion.
+- User blocking.
+- Message reporting.
+- Real-time updates.
+
+Use WebSockets or another appropriate real-time communication technology.
+
+### Additional features
+
+- Message notifications.
+- Unread message counters.
+- Reply to messages.
+- Message editing.
+- Chat history.
+- User profile previews.
+- Admin moderation.
+
+---
+
+# 8. OPENROUTER AI INTEGRATION
+
+Integrate OpenRouter AI.
+
+I will provide the OpenRouter API key later.
+
+Create an AI assistant named:
+
+**@mili**
+
+The assistant should be accessible through the chat system.
+
+### Activation command
+
+Users should be able to summon the assistant by typing:
+
+`@mili`
+
+Example:
+
+User:
+@ m i l i What is the best Minecraft version for multiplayer?
+
+Mili:
+Responds directly inside the chat.
+
+### AI capabilities
+
+The assistant should be capable of:
+
+- Answering gaming questions.
+- Helping with Minecraft.
+- Troubleshooting VPN connections.
+- Explaining networking problems.
+- Providing gaming recommendations.
+- Answering general questions.
+- Helping users understand application features.
+- Supporting conversational follow-ups.
+
+### AI response behaviour
+
+When someone mentions @mili:
+
+1. Detect the mention.
+2. Extract the user's message.
+3. Retrieve permitted conversation context.
+4. Send the request to the backend.
+5. Forward it to the configured OpenRouter model.
+6. Receive the response.
+7. Display the response in the chat.
+
+Give the AI its own identifiable profile.
+
+### OpenRouter security
+
+- Store the API key securely on the backend.
+- Never expose the API key in Android or Windows applications.
+- Allow administrators to change the API key.
+- Allow model selection.
+- Support model-specific configuration.
+- Implement request limits.
+- Handle API errors gracefully.
+
+---
+
+# 9. ADVANCED AI BEHAVIOUR MANAGEMENT SYSTEM
+
+This is a critical feature.
+
+The administrator must have complete control over how the @mili AI assistant behaves.
+
+The administrator should NOT need to modify application source code to change the AI's personality, instructions, behaviour or response style.
+
+All configurations must be manageable through the Admin Dashboard.
+
+## A. AI PERSONALITY MANAGEMENT
+
+Allow the administrator to customize:
+
+- AI name.
+- AI personality.
+- AI tone.
+- Communication style.
+- Formality level.
+- Friendliness.
+- Humour level.
+- Sarcasm level.
+- Creativity.
+- Response length.
+- Preferred language.
+- Technical knowledge emphasis.
+- Emoji usage.
+- Markdown usage.
+
+### Predefined personality presets
+
+Create the following presets:
+
+1. Friendly Assistant.
+2. Professional Assistant.
+3. Funny Assistant.
+4. Gaming Expert.
+5. Sarcastic Assistant.
+6. Strict Moderator.
+7. Technical Expert.
+8. Custom Personality.
+
+The administrator can switch between these personalities instantly.
+
+## B. CUSTOM SYSTEM PROMPT EDITOR
+
+Create a dedicated System Prompt Editor in the Admin Dashboard.
+
+The administrator should be able to write completely custom instructions defining how @mili behaves.
+
+Example:
+
+"You are Mili, the official AI assistant of Kabootar Konect. You are knowledgeable about Minecraft, gaming, networking and technology. You communicate casually and help users troubleshoot their problems."
+
+### Editor features
+
+- Large text editor.
+- Save configuration button.
+- Reset to default button.
+- Preview AI behaviour.
+- Test prompt functionality.
+- Version history.
+- Restore previous configuration.
+- Enable/disable custom instructions.
+
+The updated system prompt must automatically apply to future AI responses.
+
+## C. RESPONSE CONTROL
+
+Allow administrators to control:
+
+- Maximum response length.
+- Short or detailed responses.
+- Language preferences.
+- Emoji usage.
+- Markdown formatting.
+- Whether AI answers non-gaming questions.
+- Whether AI can participate in general room conversations.
+- Whether AI responds only when mentioned using @mili.
+- Whether AI can provide technical explanations.
+- Whether AI should use simple or advanced terminology.
+
+## D. AI MODEL MANAGEMENT
+
+Integrate OpenRouter model management.
+
+Allow administrators to:
+
+- Enter an OpenRouter API key.
+- Update the API key.
+- Select an AI model.
+- Change models whenever required.
+- Configure temperature.
+- Configure maximum output tokens.
+- Configure supported model parameters.
+- Enable or disable AI functionality.
+- View API usage.
+- View request statistics.
+- Configure request limits.
+
+Never expose API credentials to clients.
+
+## E. AI PERMISSIONS MANAGEMENT
+
+Allow administrators to decide what the AI can do.
+
+Examples:
+
+- Answer questions.
+- Help with Minecraft.
+- Troubleshoot VPN connections.
+- Explain networking problems.
+- Provide gaming recommendations.
+- Participate in room conversations.
+- Use conversational memory within permitted scopes.
+
+The AI must not automatically receive administrator privileges.
+
+It must never be able to ban users, modify account permissions or change server configurations unless a separately authorized and explicitly implemented administrative workflow permits that action.
+
+## F. ROOM-SPECIFIC AI PERSONALITIES
+
+Allow room owners to select from administrator-approved AI personality presets.
+
+Examples:
+
+- Gaming Expert for Minecraft rooms.
+- Friendly Assistant for casual rooms.
+- Professional Assistant for technical rooms.
+- Funny Assistant for entertainment rooms.
+
+Room owners must not be able to override global administrator restrictions or security instructions.
+
+## G. AI MEMORY AND CONTEXT MANAGEMENT
+
+Implement configurable conversation context.
+
+Allow administrators to configure:
+
+- Whether AI remembers previous messages in a room.
+- Maximum conversation history.
+- Context retention duration.
+- Whether private messages can be used as context.
+- Whether room-specific context is isolated.
+- Whether conversation memory is enabled.
+
+Never allow one room's private conversation history to leak into another room.
+
+Do not store sensitive information unnecessarily.
+
+## H. LIVE AI CONFIGURATION
+
+Changes made by the administrator must take effect without requiring users to reinstall or update the application.
+
+When an administrator changes AI behaviour:
+
+1. Save the configuration securely.
+2. Update the active AI configuration.
+3. Apply it to subsequent AI requests.
+4. Maintain configuration version history.
+5. Record the administrator's action.
+
+Display the currently active AI personality in the Admin Dashboard.
+
+## I. AI TESTING PLAYGROUND
+
+Create an interactive testing interface inside the Admin Dashboard.
+
+The administrator should be able to:
+
+- Enter test messages.
+- Select an AI personality.
+- Test different OpenRouter models.
+- Preview responses.
+- Modify system prompts.
+- Compare AI responses.
+- Save preferred configurations.
+
+Test messages must not automatically appear in public chats.
+
+## J. AI SAFETY AND SECURITY
+
+- Only administrators can modify global AI behaviour.
+- Store system prompts securely.
+- Keep API keys server-side.
+- Validate configuration changes.
+- Maintain an audit log.
+- Prevent normal users from modifying AI settings.
+- Keep security and platform safety restrictions above customizable personality instructions.
+
+### Final AI management requirement
+
+The administrator should be able to transform Mili from a friendly gaming companion into a professional technical assistant, funny chatbot, Minecraft expert or completely custom AI personality without changing a single line of application code.
+
+---
+
+# 10. ADMINISTRATOR SYSTEM
+
+Create a secure administrator account.
+
+### Initial administrator credentials
+
+Username: `mili`
+
+Password: `mililovesme`
+
+These should be initial setup credentials.
+
+Do not permanently hardcode credentials into the client application.
+
+Store passwords securely using password hashing and require the administrator to change the initial password after the first login.
+
+### Admin dashboard
+
+The administrator must be able to:
+
+- View all registered users.
+- Search users.
+- View user profiles.
+- View active rooms.
+- View active VPN sessions.
+- Ban users.
+- Unban users.
+- Temporarily suspend accounts.
+- Permanently ban accounts.
+- Delete inappropriate rooms.
+- Moderate public chats.
+- Review reported messages.
+- Manage AI configuration.
+- Configure AI behaviour.
+- Change AI personality.
+- Edit AI system prompts.
+- Change AI models.
+- Manage OpenRouter API settings.
+- View network statistics.
+- View application statistics.
+- View system logs.
+- View AI usage statistics.
+
+### Ban system
+
+When an administrator bans a user:
+
+1. Revoke active authentication sessions.
+2. Remove the user from active rooms.
+3. Terminate their virtual network membership.
+4. Prevent access using the banned account.
+5. Display an appropriate ban notification.
+
+Implement role-based access control.
+
+Normal users must never be able to access administrator endpoints.
+
+Record administrative actions in an audit log.
+
+---
+
+# 11. ANDROID APPLICATION DESIGN
+
+The application must have a professional, polished interface.
+
+Avoid generic AI-generated templates, excessive gradients, repetitive rounded cards and random UI elements.
+
+### Design direction
+
+- Dark theme by default.
+- Deep charcoal backgrounds.
+- Subtle purple and electric-blue accents.
+- Clean typography.
+- Consistent spacing.
+- Smooth transitions.
+- Professional icons.
+- Carefully designed navigation.
+- Minimal but informative animations.
+
+The application should look like a professionally developed gaming networking platform.
+
+### Main navigation
+
+Create five main sections:
+
+1. Home.
+2. Rooms.
+3. Friends.
+4. Chat.
+5. Profile.
+
+### Home screen
+
+Display:
+
+- Welcome message.
+- User profile.
+- VPN connection status.
+- Quick Connect button.
+- Create Room button.
+- Join Room button.
+- Recently visited rooms.
+- Friends currently online.
+- Network latency.
+
+### Rooms screen
+
+Display:
+
+- Public rooms.
+- Private rooms.
+- Search.
+- Filters.
+- Create Room.
+- Join Room.
+
+### Friends screen
+
+Display:
+
+- Friends list.
+- Online friends.
+- Offline friends.
+- Friend requests.
+- Add friend.
+
+### Chat screen
+
+Display:
+
+- Global chat.
+- Room chats.
+- Private messages.
+- AI assistant.
+
+### Profile screen
+
+Display:
+
+- Profile picture.
+- Username.
+- User ID.
+- Account settings.
+- Network settings.
+- Privacy settings.
+- Theme settings.
+- Logout.
+
+---
+
+# 12. WINDOWS DESKTOP CLIENT
+
+Create a dedicated Windows application named:
+
+**Kabootar Konect for Windows**
+
+Do not simply display the Android interface inside a desktop window.
+
+Create a properly designed desktop experience.
+
+### Windows features
+
+- Registration and login.
+- Join Kabootar Konect rooms.
+- Create rooms.
+- Connect to virtual LAN networks.
+- Host Minecraft worlds.
+- Join Minecraft worlds hosted by Android users, where supported.
+- Chat with room members.
+- View connected peers.
+- View assigned virtual IP addresses.
+- Monitor connection latency.
+- Disconnect from networks.
+- Automatic reconnection.
+
+The Windows networking component should run in the background when required.
+
+---
+
+# 13. NOTIFICATION SYSTEM
+
+Implement real-time notifications.
+
+Include:
+
+- Friend requests.
+- Friend request acceptance.
+- Room invitations.
+- Room messages.
+- Private messages.
+- User mentions.
+- @mili AI responses.
+- VPN connection status.
+- Disconnection notifications.
+- Administrative notifications.
+- Ban notifications.
+
+Allow users to customize notification preferences.
+
+Use appropriate Android notification APIs and Windows notifications.
+
+---
+
+# 14. BACKEND ARCHITECTURE
+
+Build a proper backend instead of relying entirely on local storage.
+
+### Suggested technologies
+
+- Backend: Node.js with TypeScript.
+- Database: PostgreSQL.
+- Real-time communication: WebSockets.
+- Networking: WireGuard.
+- Android: Kotlin.
+- Android VPN: VpnService.
+- Windows client: C#/.NET.
+- Authentication: Secure token-based authentication.
+- AI: OpenRouter API.
+- Deployment: Docker-compatible infrastructure.
+
+### Backend modules
+
+Separate the architecture into:
+
+1. Authentication service.
+2. User management.
+3. Room management.
+4. Friends service.
+5. Chat service.
+6. VPN coordination.
+7. Peer management.
+8. Minecraft integration.
+9. AI integration.
+10. AI behaviour configuration.
+11. Administration.
+12. Reporting and moderation.
+13. Notifications.
+14. Analytics.
+
+Use proper API versioning and structured error responses.
+
+---
+
+# 15. SECURITY REQUIREMENTS
+
+Security is essential.
+
+Implement:
+
+- Encrypted network communication.
+- Secure authentication.
+- Password hashing.
+- Server-side permission checks.
+- Rate limiting.
+- Input validation.
+- API authentication.
+- Room isolation.
+- Secure API key storage.
+- Session revocation.
+- Admin audit logs.
+- Protection against unauthorized network access.
+- Secure VPN configuration distribution.
+- Protection against unauthorized room access.
+
+Do not expose private user information or network credentials to other room members.
+
+Do not allow users to access devices or services outside their authorized virtual network.
+
+---
+
+# 16. SETTINGS
+
+Create a comprehensive settings section.
+
+### Network settings
+
+- VPN auto-connect.
+- Auto-reconnect.
+- Connection preferences.
+- Network latency display.
+- Network diagnostics.
+
+### Notifications
+
+- Friend requests.
+- Room invitations.
+- Chat notifications.
+- Connection notifications.
+
+### Privacy
+
+- Profile visibility.
+- Online status visibility.
+- Blocking.
+- Account security.
+
+### Appearance
+
+- Dark theme.
+- Light theme.
+- Accent color.
+- Interface preferences.
+
+### AI settings
+
+Administrator-only:
+
+- OpenRouter API key.
+- Model selection.
+- AI enable/disable.
+- Personality management.
+- System prompt editor.
+- AI memory settings.
+- AI response configuration.
+
+---
+
+# 17. BRANDING AND IDENTITY
+
+The entire project must use the following identity.
+
+| Component | Name |
+|---|---|
+| Project | Kabootar Konect |
+| Android application | Kabootar Konect |
+| Windows application | Kabootar Konect for Windows |
+| Virtual network | Kabootar Virtual LAN |
+| AI assistant | @mili |
+| Administrator username | mili |
+
+Create an original application logo and a consistent visual identity.
+
+Use the same branding throughout:
+
+- Android application.
+- Windows application.
+- Login screen.
+- Registration screen.
+- Admin dashboard.
+- Room interface.
+- Notifications.
+- Application icon.
+
+Do not use the old MiliLink name anywhere in the project.
+
+---
+
+# 18. DEVELOPMENT AND IMPLEMENTATION REQUIREMENTS
+
+Do not build a fake prototype.
+
+Implement actual functionality.
+
+Follow these requirements:
+
+1. No placeholder buttons.
+2. No simulated VPN connectivity.
+3. No fake online users.
+4. No simulated Minecraft LAN discovery.
+5. Connect all screens to real backend functionality.
+6. Implement proper error handling.
+7. Display meaningful connection errors.
+8. Make the application responsive.
+9. Keep Android and Windows clients synchronized.
+10. Maintain clean, modular and documented code.
+11. Use stable dependencies.
+12. Handle application lifecycle correctly.
+13. Implement proper network permission handling.
+14. Provide installation instructions.
+15. Provide backend deployment instructions.
+16. Keep AI configuration server-side.
+17. Ensure administrator changes apply without client updates.
+18. Implement proper database migrations.
+19. Add automated tests.
+20. Document incomplete integrations honestly.
+
+If a feature requires additional native dependencies, implement the integration properly and explain the required setup.
+
+Never claim a feature is complete until it has been implemented and tested.
+
+---
+
+# 19. IMPLEMENTATION ROADMAP
+
+Develop the project in the following stages.
+
+### STAGE 1: FOUNDATION
+
+- Project architecture.
+- Android UI.
+- Registration and login.
+- Backend.
+- Database.
+- User profiles.
+- Authentication.
+
+### STAGE 2: COMMUNITY
+
+- Room creation.
+- Room joining.
+- Friends.
+- Real-time chat.
+- Private messaging.
+- Room permissions.
+- Notifications.
+
+### STAGE 3: VIRTUAL LAN
+
+- WireGuard integration.
+- Android VPN implementation.
+- Windows networking client.
+- Peer discovery.
+- NAT traversal.
+- Relay infrastructure.
+- Connection monitoring.
+- Network diagnostics.
+
+### STAGE 4: MINECRAFT
+
+- Minecraft Java support.
+- Minecraft Bedrock support.
+- LAN discovery.
+- Host functionality.
+- Join functionality.
+- Connection diagnostics.
+- Cross-platform testing.
+
+### STAGE 5: AI INTEGRATION
+
+- OpenRouter integration.
+- @mili command.
+- AI chat integration.
+- AI personality presets.
+- Custom system prompt editor.
+- Model management.
+- Response controls.
+- Room-specific personalities.
+- AI memory and context management.
+- AI testing playground.
+
+### STAGE 6: ADMINISTRATION
+
+- Administrator dashboard.
+- User management.
+- User banning.
+- Room moderation.
+- Chat moderation.
+- AI behaviour management.
+- OpenRouter configuration.
+- Analytics.
+- Audit logs.
+
+### STAGE 7: FINALIZATION
+
+- Security testing.
+- Network testing.
+- Cross-platform testing.
+- Performance optimization.
+- Bug fixing.
+- Production deployment.
+
+---
+
+# 20. FINAL OBJECTIVE
+
+Deliver Kabootar Konect as a real cross-platform virtual LAN gaming network.
+
+The ultimate experience should work as follows:
+
+A user opens Kabootar Konect on Android and creates a gaming room.
+
+They invite their friends.
+
+Some friends use Android devices, while others use Windows laptops or PCs.
+
+Everyone may be connected to completely different internet networks.
+
+They join the same Kabootar Virtual LAN.
+
+The application establishes actual virtual network connectivity between authorized members.
+
+The host opens Minecraft and starts a supported multiplayer world.
+
+Other members can discover or connect to that world and play together.
+
+They can communicate using room chat, invite friends and summon the AI assistant by typing @mili.
+
+The administrator can manage the entire community through the administration dashboard.
+
+The administrator can also completely change how Mili behaves, including its personality, tone, response style, system prompt, AI model and conversation settings.
+
+All these changes should take effect without requiring users to reinstall or update the application.
+
+---
+
+# 21. FINAL INSTRUCTIONS TO THE AI BUILDER
+
+Before writing code:
+
+1. Analyze the complete requirements.
+2. Create a technical implementation plan.
+3. Identify all required dependencies.
+4. Identify external infrastructure requirements.
+5. Design the database schema.
+6. Design the backend API.
+7. Plan Android and Windows networking integration.
+8. Plan the AI configuration architecture.
+
+Then begin implementation.
+
+### Important development rules
+
+- Do not silently remove difficult features.
+- Do not replace real networking with simulated networking.
+- Do not create fake functionality to make the project appear complete.
+- Do not expose API keys.
+- Do not hardcode administrator privileges into the client.
+- Do not compromise room isolation.
+- Maintain a working project after every development stage.
+- Test every completed feature.
+- Document anything that still requires manual configuration.
+
+If the development environment cannot implement a particular feature, clearly identify the limitation and provide exact setup instructions rather than pretending it works.
+
+**THE FINAL PRODUCT MUST BE A FUNCTIONAL, SECURE AND PROFESSIONAL APPLICATION NAMED KABOOTAR KONNECT, NOT MERELY A COLLECTION OF ATTRACTIVE SCREENS.**

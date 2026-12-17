@@ -1,0 +1,6 @@
+{
+  "name": "Kabootar Konect",
+  "description": "Cross-platform WireGuard Virtual LAN gaming, Minecraft LAN multiplayer, real-time community chat, and customizable @mili AI platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
